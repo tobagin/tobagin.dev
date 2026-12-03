@@ -7,6 +7,7 @@ stack: [C++, Clang, Xbox 360]
 repository: https://github.com/openpak/wharf
 reference: {label: Documentation, url: 'https://openpak.org/'}
 order: 11
+icon: /images/icons/wharf.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [C++, CMake, PS3]
 repository: https://github.com/openpak/pier
 reference: {label: Documentation, url: 'https://openpak.org/'}
 order: 12
+icon: /images/icons/pier.svg
 ---
 
 ## Overview

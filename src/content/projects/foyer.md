@@ -7,6 +7,7 @@ stack: [C++, SDL2, libretro, CMake]
 repository: https://github.com/Foyer-Frontend/foyer
 reference: {label: Releases, url: 'https://github.com/Foyer-Frontend/foyer/releases'}
 order: 8
+icon: /images/icons/foyer.webp
 ---
 
 ## Overview
