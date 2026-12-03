@@ -7,7 +7,7 @@ stack: [Vala, GTK4, Libadwaita, Flatpak]
 repository: https://github.com/tobagin/Draughts
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.Draughts'}
 order: 16
-icon: /images/icons/draughts.webp
+icon: /images/icons/draughts.svg
 ---
 
 ## Overview
