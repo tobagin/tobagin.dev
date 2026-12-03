@@ -24,7 +24,7 @@ const structuredData = {
 };
 ---
 <Base title={data.title} description={data.description} structuredData={structuredData}>
-  <PageHeading title={data.title} eyebrow={data.category} description={data.description} backHref="/projects/" backLabel="All projects">
+  <PageHeading title={data.title} eyebrow={data.category} description={data.description} icon={data.icon} backHref="/projects/" backLabel="All projects">
     <div class="button-row">
       <a class="button primary" href={data.repository}>View source <ArrowUpRight size={15} aria-hidden="true" /></a>
       <a class="button" href={data.reference.url}>{data.reference.label} <ArrowUpRight size={15} aria-hidden="true" /></a>

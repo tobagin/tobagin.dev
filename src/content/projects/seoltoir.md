@@ -7,6 +7,7 @@ stack: [Python, GTK4, Libadwaita, WebKit6]
 repository: https://github.com/tobagin/seoltoir
 reference: {label: Documentation, url: 'https://github.com/tobagin/seoltoir#readme'}
 order: 18
+icon: /images/icons/seoltoir.webp
 ---
 
 ## Overview

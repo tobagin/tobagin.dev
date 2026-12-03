@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Libadwaita, Flatpak]
 repository: https://github.com/tobagin/tempo
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.tempo'}
 order: 15
+icon: /images/icons/tempo.svg
 ---
 
 ## Overview

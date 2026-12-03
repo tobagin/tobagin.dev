@@ -7,6 +7,7 @@ stack: [Rust, GTK4, Libadwaita, SQLite]
 repository: https://github.com/tobagin/Carat
 reference: {label: Documentation, url: 'https://github.com/tobagin/Carat#readme'}
 order: 20
+icon: /images/icons/carat.svg
 ---
 
 ## Overview

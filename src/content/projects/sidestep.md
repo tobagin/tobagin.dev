@@ -7,6 +7,7 @@ stack: [Rust, GTK4, Libadwaita, ADB/Fastboot]
 repository: https://github.com/tobagin/Sidestep
 reference: {label: Releases, url: 'https://github.com/tobagin/Sidestep/releases'}
 order: 17
+icon: /images/icons/sidestep.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [Vala, GTK4, OpenSSH]
 repository: https://github.com/tobagin/keymaker
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.keysmith'}
 order: 6
+icon: /images/icons/keymaker.svg
 ---
 
 ## Overview

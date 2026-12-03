@@ -7,6 +7,7 @@ stack: [Go, C/C++, PRUDP]
 repository: https://github.com/openpak
 reference: {label: Documentation, url: 'https://docs.openpak.org/'}
 order: 4
+icon: /images/icons/openpak.webp
 featured: true
 diagram: ["Console / emulator", "Protocol adapter", "Service implementation", "Account and session state"]
 ---

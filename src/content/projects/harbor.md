@@ -7,6 +7,7 @@ stack: [C++, CMake, Ninja, Android]
 repository: https://github.com/openpak/harbor
 reference: {label: Releases, url: 'https://github.com/openpak/harbor/releases'}
 order: 9
+icon: /images/icons/harbor.svg
 ---
 
 ## Overview

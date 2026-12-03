@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Libadwaita, Flatpak]
 repository: https://github.com/tobagin/Truco
 reference: {label: Documentation, url: 'https://github.com/tobagin/Truco#readme'}
 order: 19
+icon: /images/icons/truco.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Meson, Flatpak]
 repository: https://github.com/tobagin/apptemplate
 reference: {label: Documentation, url: 'https://github.com/tobagin/apptemplate#readme'}
 order: 7
+icon: /images/icons/apptemplate.webp
 ---
 
 ## Overview

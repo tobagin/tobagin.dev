@@ -7,6 +7,7 @@ stack: [Rust, GTK4, CEF, Flatpak]
 repository: https://github.com/tobagin/karere
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.karere'}
 order: 2
+icon: /images/icons/karere.svg
 featured: true
 diagram: ["GTK window", "Rust event and frame bridge", "CEF browser / renderer", "WhatsApp Web"]
 screenshot:

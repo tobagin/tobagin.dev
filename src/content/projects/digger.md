@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Libadwaita, BIND]
 repository: https://github.com/tobagin/digger
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.digger'}
 order: 3
+icon: /images/icons/digger.svg
 featured: true
 diagram: ["GTK query form", "Vala query service", "BIND dig subprocess", "Resolver answers and flags"]
 screenshot:

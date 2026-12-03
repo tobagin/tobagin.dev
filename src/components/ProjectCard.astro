@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Gamepad2, Cpu, CodeXml } from '@lucide/astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -7,13 +7,22 @@ interface Props {
   heading?: 'h2' | 'h3';
 }
 const { project: { id, data }, heading: Heading = 'h3' } = Astro.props;
+const fallbackIcons = { foyer: Gamepad2, wharf: Cpu, pier: Cpu };
+const FallbackIcon = fallbackIcons[id as keyof typeof fallbackIcons] ?? CodeXml;
 ---
 <article class:list={['project-card', `project-${id}`]} data-project data-category={data.category} data-search={[data.title, data.description, data.category, data.status, ...data.stack].join(' ')}>
-  <div class="card-meta">
-    <p class="project-category">{data.category}</p>
+  <div class="card-head">
+    <div class="card-identity">
+      <span class="project-icon" aria-hidden="true">
+        {data.icon ? <img src={data.icon} alt="" width="28" height="28" loading="lazy" decoding="async" /> : <FallbackIcon size={20} stroke-width={1.75} />}
+      </span>
+      <div class="card-titles">
+        <p class="project-category">{data.category}</p>
+        <Heading class="project-title"><a href={`/projects/${id}/`}>{data.title}</a></Heading>
+      </div>
+    </div>
     <span class="status">{data.status}</span>
   </div>
-  <Heading class="project-title"><a href={`/projects/${id}/`}>{data.title}</a></Heading>
   <p class="card-description">{data.description}</p>
   <ul class="tags" aria-label="Technologies">{data.stack.map((item) => <li>{item}</li>)}</ul>
   <div class="card-actions">

@@ -7,6 +7,7 @@ stack: [C++, CMake, Wii U]
 repository: https://github.com/openpak/quay
 reference: {label: Releases, url: 'https://github.com/openpak/quay/releases'}
 order: 10
+icon: /images/icons/quay.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Libadwaita]
 repository: https://github.com/tobagin/sonar
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.sonar'}
 order: 5
+icon: /images/icons/sonar.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [Rust, GTK4, Libadwaita, Flatpak]
 repository: https://github.com/tobagin/Ntfyr
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.Ntfyr'}
 order: 13
+icon: /images/icons/ntfyr.svg
 ---
 
 ## Overview

@@ -7,6 +7,7 @@ stack: [C, GTK4, Libadwaita, Blueprint]
 repository: https://github.com/tobagin/Kuro
 reference: {label: Documentation, url: 'https://github.com/tobagin/Kuro#readme'}
 order: 21
+icon: /images/icons/kuro.svg
 ---
 
 ## Overview

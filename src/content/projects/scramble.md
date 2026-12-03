@@ -7,6 +7,7 @@ stack: [Vala, GTK4, Libadwaita, Flatpak]
 repository: https://github.com/tobagin/scramble
 reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.scramble'}
 order: 14
+icon: /images/icons/scramble.svg
 ---
 
 ## Overview

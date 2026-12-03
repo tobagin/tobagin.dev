@@ -7,6 +7,7 @@ stack: [Go, Podman, systemd, React]
 repository: https://github.com/rookerylabs/rookery
 reference: {label: Releases, url: 'https://github.com/rookerylabs/rookery/releases'}
 order: 1
+icon: /images/icons/rookery.svg
 featured: true
 diagram: ["Browser console", "Go service", "Local host / SSH / agent", "Quadlet files + systemd"]
 ---
