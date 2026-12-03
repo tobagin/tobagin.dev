@@ -17,6 +17,7 @@ const person = {
   name: profile.name,
   jobTitle: profile.role,
   url: 'https://tobagin.dev',
+  image: new URL('/images/avatar.webp', Astro.site).href,
   sameAs: socials.map(({ url }) => url),
   homeLocation: { '@type': 'Country', name: profile.location },
 };

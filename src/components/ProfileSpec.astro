@@ -12,6 +12,13 @@ const { projectCount, featuredCount } = Astro.props;
     <span>Profile specification</span>
     <span>IE / UTC</span>
   </div>
+  <div class="spec-identity">
+    <img class="spec-avatar" src="/images/avatar.webp" alt="Thiago Fernandes" width="52" height="52" decoding="async" />
+    <div>
+      <p class="spec-identity-name">{profile.name}</p>
+      <p class="spec-identity-handle">@tobagin</p>
+    </div>
+  </div>
   <dl class="spec-list">
     <div class="spec-row">
       <dt>Location</dt>
