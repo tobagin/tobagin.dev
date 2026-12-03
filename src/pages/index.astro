@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProfileSpec from '../components/ProfileSpec.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getArticles, getProjects } from '../lib/content';
-import { profile, skills } from '../lib/site';
+import { profile, skills, socials } from '../lib/site';
 import { resumeDownload } from '../lib/resume';
 
 const allProjects = await getProjects();
@@ -17,7 +17,7 @@ const person = {
   name: profile.name,
   jobTitle: profile.role,
   url: 'https://tobagin.dev',
-  sameAs: [profile.github, profile.linkedin],
+  sameAs: socials.map(({ url }) => url),
   homeLocation: { '@type': 'Country', name: profile.location },
 };
 ---
@@ -40,7 +40,10 @@ const person = {
         <div class="hero-social">
           <a href={profile.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <a href="/contact/">Contact</a>
+          <a href={profile.devto}>DEV <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.mastodon} rel="me">Mastodon <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.bluesky}>Bluesky <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="/contact/">All links</a>
         </div>
       </div>
       <ProfileSpec projectCount={allProjects.length} featuredCount={projects.length} />

@@ -1204,6 +1204,25 @@ h3 { font-size: 1.1rem; letter-spacing: -0.015em; }
 }
 
 /* Contact Channel List */
+.contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.channel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.channel-group-title {
+  font: 550 0.74rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+}
+
 .channel-list {
   display: flex;
   flex-direction: column;

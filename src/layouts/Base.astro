@@ -36,6 +36,7 @@ const active = (href: string) => (href === '/' ? Astro.url.pathname === href : A
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Thiago Fernandes — Writing" href="/rss.xml" />
+    <link rel="me" href={profile.mastodon} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -75,6 +76,11 @@ const active = (href: string) => (href === '/' ? Astro.url.pathname === href : A
         <div class="footer-links">
           <a href={profile.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.devto}>DEV <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.mastodon} rel="me">Mastodon <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.bluesky}>Bluesky <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.youtube}>YouTube <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.kofi}>Ko-fi <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href="/contact/">Contact</a>
           <a href="/rss.xml">RSS</a>
         </div>

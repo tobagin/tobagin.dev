@@ -1,8 +1,9 @@
 ---
-import { ArrowRight, Rss } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Rss } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { getArticles } from '../../lib/content';
+import { profile } from '../../lib/site';
 
 const articles = await getArticles();
 const description = 'Technical notes on Linux application engineering, infrastructure and networking by Thiago Fernandes.';
@@ -10,6 +11,7 @@ const description = 'Technical notes on Linux application engineering, infrastru
 <Base title="Writing" description={description}>
   <PageHeading title="Writing" eyebrow="Technical notes" description={description}>
     <div class="button-row">
+      <a class="button small" href={profile.devto}>DEV Community <ArrowUpRight size={14} aria-hidden="true" /></a>
       <a class="button small" href="/rss.xml"><Rss size={15} aria-hidden="true" /> RSS feed</a>
     </div>
   </PageHeading>

@@ -1,52 +1,111 @@
 ---
-import { ArrowUpRight, BriefcaseBusiness, GitFork, Mail } from '@lucide/astro';
+import { ArrowUpRight, BriefcaseBusiness, GitFork, Mail, BookOpen, Globe, MessageCircle, Play, AtSign, Camera, Heart } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
-import { profile } from '../lib/site';
+import { profile, socials, type SocialLink } from '../lib/site';
+
+const icons: Record<SocialLink['id'], typeof Globe> = {
+  linkedin: BriefcaseBusiness,
+  github: GitFork,
+  devto: BookOpen,
+  mastodon: Globe,
+  bluesky: MessageCircle,
+  youtube: Play,
+  threads: AtSign,
+  instagram: Camera,
+  kofi: Heart,
+};
+
+const primaryChannels = socials.filter((item) => item.group === 'primary');
+const socialChannels = socials.filter((item) => item.group === 'social');
+const supportChannels = socials.filter((item) => item.group === 'support');
 ---
-<Base title="Contact" description="Contact Thiago Fernandes, an Ireland-based software engineer, on LinkedIn or find his open-source work on GitHub.">
+<Base title="Contact" description="Contact Thiago Fernandes, an Ireland-based software engineer, on LinkedIn, GitHub, DEV, Mastodon, Bluesky and other channels.">
   <PageHeading title="Contact" eyebrow="Ireland" description="I’m interested in software engineering roles in Linux, systems, infrastructure, networking and platform engineering." />
   <div class="wrap page-body">
     <div class="split-layout">
-      <div class="prose">
-        <h2>Reach out</h2>
-        <p>LinkedIn is the best place to reach me about an engineering role or technical collaboration. You can inspect my public repositories, issue discussions, and release history on GitHub.</p>
-        <p>For a summary of technical capabilities and selected case studies, view the <a href="/resume/">résumé page</a>.</p>
+      <div class="contact-stack">
+        <div class="prose">
+          <h2>Reach out</h2>
+          <p>LinkedIn is the best place to reach me about an engineering role or technical collaboration. You can inspect my public repositories, issue discussions, and release history on GitHub.</p>
+          <p>For a summary of technical capabilities and selected case studies, view the <a href="/resume/">résumé page</a>.</p>
+        </div>
+
+        <section class="channel-group" aria-labelledby="primary-channels">
+          <h2 id="primary-channels" class="channel-group-title">Direct &amp; engineering</h2>
+          <div class="channel-list">
+            {primaryChannels.map(({ id, label, handle, url, rel }) => {
+              const Icon = icons[id];
+              return (
+                <a class="channel-row" href={url} rel={rel}>
+                  <span class="channel-main">
+                    <span class="channel-icon" aria-hidden="true"><Icon size={18} /></span>
+                    <span>
+                      <span class="channel-label">{label}</span>
+                      <span class="channel-sub">{handle}</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+                </a>
+              );
+            })}
+            {profile.email && (
+              <a class="channel-row" href={`mailto:${profile.email}`}>
+                <span class="channel-main">
+                  <span class="channel-icon" aria-hidden="true"><Mail size={18} /></span>
+                  <span>
+                    <span class="channel-label">Email</span>
+                    <span class="channel-sub">{profile.email}</span>
+                  </span>
+                </span>
+                <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </section>
+
+        <section class="channel-group" aria-labelledby="support-channels">
+          <h2 id="support-channels" class="channel-group-title">Support open-source work</h2>
+          <div class="channel-list">
+            {supportChannels.map(({ id, label, handle, url, rel }) => {
+              const Icon = icons[id];
+              return (
+                <a class="channel-row" href={url} rel={rel}>
+                  <span class="channel-main">
+                    <span class="channel-icon" aria-hidden="true"><Icon size={18} /></span>
+                    <span>
+                      <span class="channel-label">{label}</span>
+                      <span class="channel-sub">{handle}</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
       </div>
-      <div class="channel-list" aria-label="Contact channels">
-        <a class="channel-row" href={profile.linkedin}>
-          <span class="channel-main">
-            <span class="channel-icon" aria-hidden="true"><BriefcaseBusiness size={18} /></span>
-            <span>
-              <span class="channel-label">LinkedIn</span>
-              <span class="channel-sub">linkedin.com/in/tobagin</span>
-            </span>
-          </span>
-          <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
-        </a>
-        <a class="channel-row" href={profile.github}>
-          <span class="channel-main">
-            <span class="channel-icon" aria-hidden="true"><GitFork size={18} /></span>
-            <span>
-              <span class="channel-label">GitHub</span>
-              <span class="channel-sub">github.com/tobagin</span>
-            </span>
-          </span>
-          <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
-        </a>
-        {profile.email && (
-          <a class="channel-row" href={`mailto:${profile.email}`}>
-            <span class="channel-main">
-              <span class="channel-icon" aria-hidden="true"><Mail size={18} /></span>
-              <span>
-                <span class="channel-label">Email</span>
-                <span class="channel-sub">{profile.email}</span>
-              </span>
-            </span>
-            <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
-          </a>
-        )}
-      </div>
+
+      <section class="channel-group" aria-labelledby="social-channels">
+        <h2 id="social-channels" class="channel-group-title">Social &amp; publishing</h2>
+        <div class="channel-list">
+          {socialChannels.map(({ id, label, handle, url, rel }) => {
+            const Icon = icons[id];
+            return (
+              <a class="channel-row" href={url} rel={rel}>
+                <span class="channel-main">
+                  <span class="channel-icon" aria-hidden="true"><Icon size={18} /></span>
+                  <span>
+                    <span class="channel-label">{label}</span>
+                    <span class="channel-sub">{handle}</span>
+                  </span>
+                </span>
+                <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
+      </section>
     </div>
   </div>
 </Base>
