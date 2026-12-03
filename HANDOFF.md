@@ -8,7 +8,7 @@ Primary evidence and exclusions are tracked in RESEARCH.md. A verified CV, email
 
 ## Implementation
 
-- Added all primary routes, shared layout, light/dark theme, project directory, four full case studies and three brief secondary project pages.
+- Added all primary routes, shared layout, light/dark theme, project directory (21 public projects across 4 featured case studies and 17 project entries), verified social/publishing channels, Flathub publisher and per-app links (8 Flathub apps), and optimized profile avatar in the navbar, footer, About summary, and JSON-LD.
 - Redesigned the visual system into a minimal editorial / Swiss-technical aesthetic: light-first neutral palette with restrained cobalt accent and a neutral charcoal dark mode, translucent sticky header, geometric monogram mark, structured hero profile specification panel (replacing the hardcoded dark topology graphic), 2-column featured project cards, hairline-divided capability grid, case-study metadata strip, numbered component flow, integrated code-block headers, and structured About, Résumé, Writing, and Contact layouts.
 - Added MDX draft handling, RSS, metadata, structured data and social assets. Added evidence and screenshot attribution in RESEARCH.md.
 - Added GitHub Actions checks and a manual Cloudflare Pages deployment workflow, with domain and rollback instructions in README.md.

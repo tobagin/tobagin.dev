@@ -140,16 +140,14 @@ h3 { font-size: 1.1rem; letter-spacing: -0.015em; }
   white-space: nowrap;
 }
 
-.brand-mark {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--bg);
-  display: inline-grid;
-  place-items: center;
-  font: 650 0.72rem/1 var(--mono);
-  letter-spacing: -0.03em;
+.brand-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  object-fit: cover;
+  display: block;
+  flex: none;
 }
 
 .brand-domain { color: var(--accent); }

@@ -3,6 +3,7 @@ export const profile = {
   location: 'Ireland',
   role: 'Software Engineer & Open-Source Maintainer',
   github: 'https://github.com/tobagin',
+  flathub: 'https://flathub.org/en/apps/collection/developer/Thiago%20Fernandes',
   linkedin: 'https://www.linkedin.com/in/tobagin/',
   devto: 'https://dev.to/tobagin',
   mastodon: 'https://mastodon.social/@tobagin',
@@ -15,7 +16,7 @@ export const profile = {
 };
 
 export interface SocialLink {
-  id: 'linkedin' | 'github' | 'devto' | 'mastodon' | 'bluesky' | 'youtube' | 'threads' | 'instagram' | 'kofi';
+  id: 'linkedin' | 'github' | 'flathub' | 'devto' | 'mastodon' | 'bluesky' | 'youtube' | 'threads' | 'instagram' | 'kofi';
   label: string;
   handle: string;
   url: string;
@@ -26,6 +27,7 @@ export interface SocialLink {
 export const socials: SocialLink[] = [
   { id: 'linkedin', label: 'LinkedIn', handle: 'linkedin.com/in/tobagin', url: profile.linkedin, group: 'primary' },
   { id: 'github', label: 'GitHub', handle: '@tobagin', url: profile.github, group: 'primary' },
+  { id: 'flathub', label: 'Flathub', handle: '8 published Linux apps', url: profile.flathub, group: 'primary' },
   { id: 'devto', label: 'DEV Community', handle: 'dev.to/tobagin', url: profile.devto, group: 'social' },
   { id: 'mastodon', label: 'Mastodon', handle: '@tobagin@mastodon.social', url: profile.mastodon, group: 'social', rel: 'me' },
   { id: 'bluesky', label: 'Bluesky', handle: '@tobagin.bsky.social', url: profile.bluesky, group: 'social' },
@@ -41,5 +43,5 @@ export const skills = [
   { title: 'Systems & infrastructure', text: 'Linux, systemd, Podman, Quadlets and container lifecycle management.' },
   { title: 'Linux application development', text: 'Rust, Vala, GTK4, Libadwaita, CEF, Meson and Flatpak packaging.' },
   { title: 'Networking & protocols', text: 'DNS, DNSSEC, IPv4/IPv6, SSH and experimental console protocols.' },
-  { title: 'Software delivery', text: 'Go, TypeScript, Git, GitHub Actions, regression tests and release workflows.' },
+  { title: 'Software delivery', text: 'Go, C/C++, TypeScript, Git, GitHub Actions, regression tests and release workflows.' },
 ];

@@ -12,13 +12,6 @@ const { projectCount, featuredCount } = Astro.props;
     <span>Profile specification</span>
     <span>IE / UTC</span>
   </div>
-  <div class="spec-identity">
-    <img class="spec-avatar" src="/images/avatar.webp" alt="Thiago Fernandes" width="52" height="52" decoding="async" />
-    <div>
-      <p class="spec-identity-name">{profile.name}</p>
-      <p class="spec-identity-handle">@tobagin</p>
-    </div>
-  </div>
   <dl class="spec-list">
     <div class="spec-row">
       <dt>Location</dt>
@@ -30,15 +23,15 @@ const { projectCount, featuredCount } = Astro.props;
     </div>
     <div class="spec-row">
       <dt>Core stack</dt>
-      <dd>Go, Rust, Vala, GTK4, Podman, systemd</dd>
+      <dd>Go, Rust, Vala, C/C++, GTK4, Podman, systemd</dd>
     </div>
     <div class="spec-row">
       <dt>Distribution</dt>
-      <dd>Flathub, Fedora Packages, GitHub Releases</dd>
+      <dd><a class="inline-link" href={profile.flathub}>Flathub (8 apps)</a> · Fedora · GitHub Releases</dd>
     </div>
     <div class="spec-row">
       <dt>Public index</dt>
-      <dd>{featuredCount} case studies · {projectCount} repositories</dd>
+      <dd>{featuredCount} case studies · {projectCount} projects</dd>
     </div>
   </dl>
 </aside>

@@ -56,7 +56,7 @@ const active = (href: string) => (href === '/' ? Astro.url.pathname === href : A
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="tobagin.dev home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M4 5.5h12M10 5.5v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="15" cy="14.5" r="1.6" fill="var(--brand-dot)"/></svg></span><span>tobagin<span class="brand-domain">.dev</span></span></a>
+        <a class="brand" href="/" aria-label="tobagin.dev home"><img class="brand-avatar" src="/images/avatar.webp" alt="" width="28" height="28" decoding="async" /><span>tobagin<span class="brand-domain">.dev</span></span></a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
           {nav.map(([label, href]) => <a href={href} aria-current={active(href) ? (Astro.url.pathname === href ? 'page' : 'location') : undefined}>{label}</a>)}
         </nav>
@@ -70,11 +70,12 @@ const active = (href: string) => (href === '/' ? Astro.url.pathname === href : A
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div class="footer-meta">
-          <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M4 5.5h12M10 5.5v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="15" cy="14.5" r="1.6" fill="var(--brand-dot)"/></svg></span><span>tobagin<span class="brand-domain">.dev</span></span></a>
+          <a class="brand" href="/"><img class="brand-avatar" src="/images/avatar.webp" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>tobagin<span class="brand-domain">.dev</span></span></a>
           <p>Thiago Fernandes · Ireland</p>
         </div>
         <div class="footer-links">
           <a href={profile.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.flathub}>Flathub <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={profile.devto}>DEV <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={profile.mastodon} rel="me">Mastodon <ArrowUpRight size={14} aria-hidden="true" /></a>

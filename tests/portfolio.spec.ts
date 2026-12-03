@@ -37,7 +37,7 @@ test('filter and reset the project directory', async ({ page }) => {
   await page.getByLabel('Category', { exact: true }).selectOption('Networking');
   await expect(page.getByRole('status')).toHaveText('No matching projects');
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByRole('status')).toHaveText('7 projects');
+  await expect(page.getByRole('status')).toHaveText('21 projects');
   await page.getByRole('link', { name: 'Read Karere case study' }).click();
   await expect(page).toHaveURL(/\/projects\/karere\/$/);
 });
@@ -75,7 +75,7 @@ test('project links and mobile navigation work without JavaScript', async ({ bro
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 850 } });
   await page.goto('/');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click();
-  await expect(page.locator('[data-project]')).toHaveCount(7);
+  await expect(page.locator('[data-project]')).toHaveCount(21);
   await page.getByRole('link', { name: 'Read Rookery case study' }).click();
   await expect(page.getByRole('heading', { name: 'Rookery', exact: true })).toBeVisible();
   await page.close();

@@ -11,9 +11,20 @@ Research snapshot dated 2026-12-03. Public Git checkouts were sampled with shall
 | [Sonar](https://github.com/tobagin/sonar) | Webhook inspector, Vala and GTK4, public tests and packaging files. Flathub AppStream responded successfully. No GitHub releases in the API sample. | Directory entry for HTTP developer tooling. |
 | [Keymaker](https://github.com/tobagin/keymaker) | Native SSH key-management app. v1.6.0 in GitHub releases and Flathub under the older Keysmith package ID. GPL v3 license text. | Directory entry for Linux and SSH relevance. |
 | [AppTemplate](https://github.com/tobagin/apptemplate) | Native application skeleton with Vala, Meson, Blueprint and Flatpak. GPL v3 license text. No GitHub releases in sample. | Directory entry for packaging and recurring developer workflow. |
-| [Scramble](https://github.com/tobagin/scramble) | Image metadata removal, desktop packaging and released v1.4.6 in API sample. | Omit for editorial focus. |
-| [Tempo](https://github.com/tobagin/tempo) | Desktop metronome, packaging and released v1.5.4 in API sample. | Omit for editorial focus. |
-| [Ntfyr](https://github.com/tobagin/ntfyr) | GNOME client for ntfy, released v0.9.0 in API sample. | Omit to keep the directory selective. |
+| [Scramble](https://github.com/tobagin/scramble) | Image metadata removal, desktop packaging, GPL-3.0, released v1.4.6, Flathub `io.github.tobagin.scramble`. | Directory entry with Flathub link (added at owner request). |
+| [Tempo](https://github.com/tobagin/tempo) | Desktop metronome, Vala/GTK4, GPL-3.0, released v1.5.4, Flathub `io.github.tobagin.tempo`. | Directory entry with Flathub link (added at owner request). |
+| [Ntfyr](https://github.com/tobagin/Ntfyr) | GNOME client for ntfy in Rust/GTK4, GPL-3.0, released v0.9.0, Flathub `io.github.tobagin.Ntfyr`. | Directory entry with Flathub link (added at owner request). |
+| [Draughts](https://github.com/tobagin/Draughts) | GNOME checkers game with 16 variants, AI, and multiplayer, Vala/GTK4, GPL-3.0, Flathub `io.github.tobagin.Draughts`. | Directory entry with Flathub link (discovered via verified Flathub publisher catalog). |
+| [Foyer](https://github.com/Foyer-Frontend/foyer) | Native libretro emulation frontend for Nintendo Switch (CFW), C++/borealis/Plutonium/SDL2, GPL-3.0, alpha v0.7.x (`v0.7.33` release). | Directory entry; preserve borealis and Plutonium upstream credits and alpha scope. |
+| [Harbor](https://github.com/openpak/harbor) | OpenPak Switch emulator built on Eden (yuzu lineage), C++/CMake/Android, GPL-3.0, `v0.3.10` release. | Directory entry; preserve Eden/yuzu upstream attribution. |
+| [Quay](https://github.com/openpak/quay) | OpenPak Wii U emulator built on Cemu, C++, MPL-2.0, `v0.4.9` release. | Directory entry; preserve Cemu upstream attribution. |
+| [Wharf](https://github.com/openpak/wharf) | OpenPak experimental Xbox 360 emulator built on Xenia Edge, C++/Clang, BSD-3-Clause. | Directory entry; preserve Xenia Edge attribution and experimental status. |
+| [Pier](https://github.com/openpak/pier) | OpenPak experimental PS3 emulator forked from RPCS3, C++, GPL-2.0-only. | Directory entry; preserve RPCS3 upstream attribution. |
+| [Sidestep](https://github.com/tobagin/Sidestep) | GTK4/Libadwaita wizard in Rust for unlocking Android bootloaders and flashing mobile Linux distros, `v0.4.0` release, paired with `Sidestep-devices`. | Directory entry under Systems & Infrastructure. |
+| [Seoltóir](https://github.com/tobagin/seoltoir) | Privacy-focused GNOME web browser in Python/GTK4/Libadwaita/WebKit6, GPL-3.0. | Directory entry under Linux Desktop. |
+| [Truco](https://github.com/tobagin/Truco) | South American Truco card game for GNOME in Vala/GTK4 with MCTS AI and multiplayer, GPL-3.0. | Directory entry under Linux Desktop. |
+| [Carat](https://github.com/tobagin/Carat) | Match-3 puzzle game for GNOME in Rust/GTK4/SQLite with decoupled `carat-core` engine. | Directory entry under Linux Desktop. |
+| [Kuro](https://github.com/tobagin/Kuro) | GTK4/Libadwaita Hitori logic puzzle game in C/Blueprint forked from GNOME Hitori, GPL-3.0. | Directory entry; preserve GNOME Hitori upstream credit. |
 | [Secrecy](https://github.com/tobagin/secrecy) | GTK frontend for pass. Public Python and Vala migration documentation. v0.8.0 in API sample. | Omit while release and conversion status receive further review. |
 | [Issuer](https://github.com/tobagin/issuer) | Native GitHub issues client with Vala/GTK and package manifests. No GitHub releases in sample. | Omit in favor of the verified distribution and scope of Sonar and Keymaker. |
 

@@ -2,10 +2,10 @@
 title: Keymaker
 description: A native GNOME application for working with SSH keys.
 category: Linux Desktop
-status: Released
+status: On Flathub
 stack: [Vala, GTK4, OpenSSH]
 repository: https://github.com/tobagin/keymaker
-reference: {label: Releases, url: 'https://github.com/tobagin/keymaker/releases'}
+reference: {label: Flathub, url: 'https://flathub.org/apps/io.github.tobagin.keysmith'}
 order: 6
 ---
 

@@ -1,15 +1,21 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../lib/content';
-import { categories } from '../../lib/site';
+import { categories, profile } from '../../lib/site';
 
 const projects = await getProjects();
-const description = 'Explore open-source projects in Linux infrastructure, desktop software, DNS diagnostics and experimental networking.';
+const description = 'Explore open-source projects in Linux infrastructure, desktop software, DNS diagnostics, console homebrew, and experimental emulation.';
 ---
 <Base title="Projects" description={description}>
-  <PageHeading title="Projects" eyebrow="OPEN-SOURCE WORK" description={description} />
+  <PageHeading title="Projects" eyebrow="OPEN-SOURCE WORK" description={description}>
+    <div class="button-row">
+      <a class="button small" href={profile.flathub}>Apps on Flathub <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <a class="button small" href={profile.github}>All GitHub repos <ArrowUpRight size={14} aria-hidden="true" /></a>
+    </div>
+  </PageHeading>
   <div class="wrap page-body">
     <form class="filters" role="search" hidden>
       <div class="filter-fields">

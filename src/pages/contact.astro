@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, BriefcaseBusiness, GitFork, Mail, BookOpen, Globe, MessageCircle, Play, AtSign, Camera, Heart } from '@lucide/astro';
+import { ArrowUpRight, BriefcaseBusiness, GitFork, Package, Mail, BookOpen, Globe, MessageCircle, Play, AtSign, Camera, Heart } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
 import { profile, socials, type SocialLink } from '../lib/site';
@@ -7,6 +7,7 @@ import { profile, socials, type SocialLink } from '../lib/site';
 const icons: Record<SocialLink['id'], typeof Globe> = {
   linkedin: BriefcaseBusiness,
   github: GitFork,
+  flathub: Package,
   devto: BookOpen,
   mastodon: Globe,
   bluesky: MessageCircle,
