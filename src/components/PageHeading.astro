@@ -1,0 +1,21 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  backHref?: string;
+  backLabel?: string;
+}
+const { title, description, eyebrow, backHref, backLabel } = Astro.props;
+---
+<header class="page-head">
+  <div class="wrap page-head-inner">
+    {backHref && backLabel && <a class="breadcrumb" href={backHref}><ArrowLeft size={14} aria-hidden="true" /> {backLabel}</a>}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <p class="page-head-desc">{description}</p>
+    <slot />
+  </div>
+</header>

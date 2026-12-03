@@ -1,0 +1,37 @@
+---
+import { profile } from '../lib/site';
+
+interface Props {
+  projectCount: number;
+  featuredCount: number;
+}
+const { projectCount, featuredCount } = Astro.props;
+---
+<aside class="spec-panel" aria-label="Engineering profile summary">
+  <div class="spec-panel-head">
+    <span>Profile specification</span>
+    <span>IE / UTC</span>
+  </div>
+  <dl class="spec-list">
+    <div class="spec-row">
+      <dt>Location</dt>
+      <dd>{profile.location}</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Focus areas</dt>
+      <dd>Linux systems, native desktop apps, infrastructure &amp; networking</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Core stack</dt>
+      <dd>Go, Rust, Vala, GTK4, Podman, systemd</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Distribution</dt>
+      <dd>Flathub, Fedora Packages, GitHub Releases</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Public index</dt>
+      <dd>{featuredCount} case studies · {projectCount} repositories</dd>
+    </div>
+  </dl>
+</aside>

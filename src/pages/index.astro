@@ -1,0 +1,142 @@
+---
+import { ArrowRight, ArrowUpRight, Layers, AppWindow, Network, GitPullRequest } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import ProfileSpec from '../components/ProfileSpec.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getArticles, getProjects } from '../lib/content';
+import { profile, skills } from '../lib/site';
+import { resumeDownload } from '../lib/resume';
+
+const allProjects = await getProjects();
+const projects = allProjects.filter(({ data }) => data.featured);
+const articles = (await getArticles()).slice(0, 3);
+const skillIcons = [Layers, AppWindow, Network, GitPullRequest];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: 'https://tobagin.dev',
+  sameAs: [profile.github, profile.linkedin],
+  homeLocation: { '@type': 'Country', name: profile.location },
+};
+---
+<Base title="Home" description="Thiago Fernandes, an Ireland-based software engineer and open-source maintainer building Linux applications, infrastructure tools and experimental networking systems." structuredData={person}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">
+          <span>Software Engineer</span>
+          <span class="hero-eyebrow-sep" aria-hidden="true">/</span>
+          <span>Open-Source Maintainer</span>
+        </p>
+        <h1>Thiago Fernandes</h1>
+        <p class="hero-role">Linux systems, infrastructure tooling, and native desktop applications.</p>
+        <p class="hero-summary">Based in Ireland. I build and maintain public software spanning Podman and systemd infrastructure, native GTK desktop apps, DNS diagnostics, and experimental network interoperability.</p>
+        <div class="button-row">
+          <a href="/projects/" class="button primary">Explore projects <ArrowRight size={16} aria-hidden="true" /></a>
+          <a class="button" href={resumeDownload || '/resume/'} download={resumeDownload ? true : undefined}>{resumeDownload ? 'Download CV' : 'View résumé'}</a>
+        </div>
+        <div class="hero-social">
+          <a href={profile.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+      <ProfileSpec projectCount={allProjects.length} featuredCount={projects.length} />
+    </div>
+  </section>
+
+  <section class="section section-bordered">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="section-kicker">
+            <span class="section-index">01</span>
+            <p class="eyebrow">Selected work</p>
+          </div>
+          <h2>Featured projects</h2>
+        </div>
+        <a class="inline-link" href="/projects/">All {allProjects.length} projects <ArrowRight size={15} aria-hidden="true" /></a>
+      </div>
+      <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="section-kicker">
+            <span class="section-index">02</span>
+            <p class="eyebrow">Technical experience</p>
+          </div>
+          <h2>Engineering focus</h2>
+        </div>
+        <a class="inline-link" href="/about/">About me <ArrowRight size={15} aria-hidden="true" /></a>
+      </div>
+      <div class="skills-grid">
+        {skills.map(({ title, text }, index) => {
+          const Icon = skillIcons[index];
+          return (
+            <div class="skill">
+              <div class="skill-head">
+                <span class="skill-icon" aria-hidden="true"><Icon size={18} stroke-width={1.75} /></span>
+                <span class="skill-num">0{index + 1}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="background-note">My open-source work follows the Linux stack from systemd units and network diagnostics through native desktop interfaces, packaging, and repeatable releases.</p>
+    </div>
+  </section>
+
+  <section class="section section-bordered">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="section-kicker">
+            <span class="section-index">03</span>
+            <p class="eyebrow">Technical notes</p>
+          </div>
+          <h2>Writing</h2>
+        </div>
+        <a class="inline-link" href="/writing/">Writing archive <ArrowRight size={15} aria-hidden="true" /></a>
+      </div>
+      {articles.length ? (
+        <ul class="article-list">
+          {articles.map(({ id, data }) => (
+            <li>
+              <a href={`/writing/${id}/`}>{data.title}</a>
+              <p>{data.description}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-note">
+          <p>The project case studies are the current home for my engineering notes, covering architecture, constraints, and trade-offs.</p>
+          <a class="inline-link" href="/projects/">Read case studies <ArrowRight size={15} aria-hidden="true" /></a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">Availability</p>
+          <h2>Get in touch</h2>
+          <p>I’m interested in software engineering roles in Linux, systems, infrastructure, networking, and platform engineering.</p>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="/contact/">Contact me <ArrowRight size={16} aria-hidden="true" /></a>
+          <a class="button" href={profile.linkedin}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

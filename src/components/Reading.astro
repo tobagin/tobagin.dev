@@ -1,0 +1,65 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  progress?: boolean;
+}
+const { headings, progress = false } = Astro.props;
+---
+{progress && <progress class="read-progress" value="0" max="1" aria-label="Article reading progress" hidden></progress>}
+<div class="prose-grid">
+  <article class="prose" data-reading><slot /></article>
+  {headings.some(({ depth }) => depth === 2) && (
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+    </nav>
+  )}
+</div>
+<script>
+  const reading = document.querySelector<HTMLElement>('[data-reading]');
+  const progress = document.querySelector<HTMLProgressElement>('.read-progress');
+  if (reading && progress) {
+    const update = () => {
+      const remaining = reading.getBoundingClientRect().bottom - window.innerHeight;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      progress.value = remaining <= 0 ? 1 : Math.max(0, Math.min(1, window.scrollY / Math.max(1, distance)));
+    };
+    progress.hidden = false;
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  if (navigator.clipboard) {
+    for (const pre of document.querySelectorAll<HTMLPreElement>('[data-reading] pre')) {
+      const block = document.createElement('div');
+      block.className = 'code-block';
+      const controls = document.createElement('div');
+      controls.className = 'code-controls';
+      const lang = document.createElement('span');
+      lang.className = 'code-lang';
+      lang.textContent = pre.dataset.language || 'code';
+      const right = document.createElement('div');
+      right.className = 'code-controls-right';
+      const status = document.createElement('span');
+      status.className = 'code-status';
+      status.setAttribute('role', 'status');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.textContent = 'Copy code';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? pre.textContent ?? '');
+          status.textContent = 'Copied';
+        } catch {
+          status.textContent = 'Copy failed';
+        }
+      });
+      right.append(status, button);
+      controls.append(lang, right);
+      pre.before(block);
+      block.append(controls, pre);
+    }
+  }
+</script>

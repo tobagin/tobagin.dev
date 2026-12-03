@@ -1,0 +1,49 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { profile, skills } from '../lib/site';
+
+const description = 'Software engineer and open-source maintainer based in Ireland, working across Linux applications, infrastructure and networking.';
+---
+<Base title="About" description={description}>
+  <PageHeading title="About" eyebrow="Thiago Fernandes · Ireland" description={description} />
+  <div class="wrap page-body">
+    <div class="split-layout">
+      <div class="prose">
+        <h2>Linux and open source</h2>
+        <p>I build and maintain public software across the Linux stack. Rookery works with Podman and systemd on Linux hosts. Karere and Digger take on a different set of problems on the desktop, from browser embedding and Flatpak distribution to presenting DNS diagnostics in a native interface.</p>
+        <p>I also contribute to experimental console networking through OpenPak. That work spans Go services, platform-specific adapters, and the distinction between what can be exercised in software and what needs to be validated on hardware.</p>
+        <h2>How I work</h2>
+        <p>I prefer systems that make failures observable and keep their underlying configuration accessible. The public projects show that in practice: Quadlet files stay on disk, DNS results retain resolver metadata, and compatibility findings are scoped to tested clients.</p>
+        <h2>Technical experience</h2>
+        <ul>{skills.map(({ title, text }) => <li><strong>{title}.</strong> {text}</li>)}</ul>
+      </div>
+      <aside class="spec-panel" aria-label="Quick links">
+        <div class="spec-panel-head">
+          <span>Summary</span>
+          <span>Profile</span>
+        </div>
+        <dl class="spec-list">
+          <div class="spec-row">
+            <dt>Based in</dt>
+            <dd>{profile.location}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Role</dt>
+            <dd>{profile.role}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Links</dt>
+            <dd class="spec-links">
+              <a class="inline-link" href="/resume/">Résumé <ArrowRight size={14} aria-hidden="true" /></a>
+              <a class="inline-link" href="/projects/">Projects <ArrowRight size={14} aria-hidden="true" /></a>
+              <a class="inline-link" href={profile.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a class="inline-link" href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</Base>

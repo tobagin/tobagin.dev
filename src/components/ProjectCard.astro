@@ -1,0 +1,28 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  heading?: 'h2' | 'h3';
+}
+const { project: { id, data }, heading: Heading = 'h3' } = Astro.props;
+---
+<article class:list={['project-card', `project-${id}`]} data-project data-category={data.category} data-search={[data.title, data.description, data.category, data.status, ...data.stack].join(' ')}>
+  <div class="card-meta">
+    <p class="project-category">{data.category}</p>
+    <span class="status">{data.status}</span>
+  </div>
+  <Heading class="project-title"><a href={`/projects/${id}/`}>{data.title}</a></Heading>
+  <p class="card-description">{data.description}</p>
+  <ul class="tags" aria-label="Technologies">{data.stack.map((item) => <li>{item}</li>)}</ul>
+  <div class="card-actions">
+    <a class="card-actions-primary" href={`/projects/${id}/`} aria-label={`Read ${data.title} ${data.featured ? 'case study' : 'project notes'}`}>
+      {data.featured ? 'Case study' : 'Project notes'} <ArrowRight size={15} aria-hidden="true" />
+    </a>
+    <div class="card-actions-secondary">
+      <a href={data.repository} aria-label={`${data.title} on GitHub`}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+      <a href={data.reference.url} aria-label={`${data.title} ${data.reference.label}`}>{data.reference.label} <ArrowUpRight size={13} aria-hidden="true" /></a>
+    </div>
+  </div>
+</article>

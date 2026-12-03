@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import { ArrowUpRight, ChevronRight } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import Reading from '../../components/Reading.astro';
+import { getProjects } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content, headings } = await render(project);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: data.title,
+  description: data.description,
+  codeRepository: data.repository,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  applicationCategory: data.category,
+  ...(project.id === 'openpak' ? {} : { programmingLanguage: data.stack[0] }),
+};
+---
+<Base title={data.title} description={data.description} structuredData={structuredData}>
+  <PageHeading title={data.title} eyebrow={data.category} description={data.description} backHref="/projects/" backLabel="All projects">
+    <div class="button-row">
+      <a class="button primary" href={data.repository}>View source <ArrowUpRight size={15} aria-hidden="true" /></a>
+      <a class="button" href={data.reference.url}>{data.reference.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </div>
+    <dl class="meta-strip">
+      <div class="meta-item">
+        <dt>Category</dt>
+        <dd>{data.category}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Release status</dt>
+        <dd>{data.status}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Stack</dt>
+        <dd>{data.stack.join(' · ')}</dd>
+      </div>
+    </dl>
+  </PageHeading>
+  <div class="wrap page-body">
+    <Reading headings={headings}>
+      {data.diagram && (
+        <figure class="figure">
+          <ol class="diagram" aria-label="Component flow">
+            {data.diagram.map((part, index) => (
+              <li>
+                {index > 0 && <ChevronRight size={14} aria-hidden="true" />}
+                <span class="diagram-node"><span class="diagram-step">0{index + 1}</span>{part}</span>
+              </li>
+            ))}
+          </ol>
+          <figcaption><span>{data.title} component flow, simplified.</span></figcaption>
+        </figure>
+      )}
+      <Content />
+      {data.screenshot && (
+        <figure class="figure">
+          <img src={data.screenshot.path} alt={data.screenshot.alt} width={data.screenshot.width} height={data.screenshot.height} loading="lazy" decoding="async" />
+          <figcaption>
+            <span>{data.title} interface.</span>
+            <a href={data.screenshot.source}>Original project screenshot</a>
+          </figcaption>
+        </figure>
+      )}
+    </Reading>
+  </div>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/content';
+import { categories } from '../../lib/site';
+
+const projects = await getProjects();
+const description = 'Explore open-source projects in Linux infrastructure, desktop software, DNS diagnostics and experimental networking.';
+---
+<Base title="Projects" description={description}>
+  <PageHeading title="Projects" eyebrow="OPEN-SOURCE WORK" description={description} />
+  <div class="wrap page-body">
+    <form class="filters" role="search" hidden>
+      <div class="filter-fields">
+        <div class="filter-field"><label for="project-query">Search projects</label><input id="project-query" name="query" type="search" placeholder="Search by name, language or tool" /></div>
+        <div class="filter-field"><label for="project-category">Category</label><select id="project-category" name="category"><option value="">All categories</option>{categories.map((category) => <option>{category}</option>)}</select></div>
+        <button class="button" type="reset">Clear filters</button>
+      </div>
+      <p class="result-count" role="status">{projects.length} projects</p>
+    </form>
+    <div class="project-grid directory">{projects.map((project) => <ProjectCard project={project} heading="h2" />)}</div>
+  </div>
+</Base>
+<script>
+  import { matchesProject } from '../../lib/filter';
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const output = form.querySelector<HTMLElement>('.result-count')!;
+  const query = form.querySelector<HTMLInputElement>('input')!;
+  const category = form.querySelector<HTMLSelectElement>('select')!;
+  const update = () => {
+    for (const card of cards) {
+      card.hidden = !matchesProject(card.dataset.search ?? '', query.value, card.dataset.category ?? '', category.value);
+    }
+    const count = cards.filter((card) => !card.hidden).length;
+    output.textContent = count === 0 ? 'No matching projects' : `${count} ${count === 1 ? 'project' : 'projects'}`;
+  };
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('reset', () => requestAnimationFrame(update));
+  form.hidden = false;
+  update();
+</script>

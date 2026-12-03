@@ -1,0 +1,34 @@
+---
+import { ArrowRight, Rss } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import { getArticles } from '../../lib/content';
+
+const articles = await getArticles();
+const description = 'Technical notes on Linux application engineering, infrastructure and networking by Thiago Fernandes.';
+---
+<Base title="Writing" description={description}>
+  <PageHeading title="Writing" eyebrow="Technical notes" description={description}>
+    <div class="button-row">
+      <a class="button small" href="/rss.xml"><Rss size={15} aria-hidden="true" /> RSS feed</a>
+    </div>
+  </PageHeading>
+  <div class="wrap page-body">
+    {articles.length ? (
+      <ul class="article-list">
+        {articles.map(({ id, data }) => (
+          <li>
+            <a href={`/writing/${id}/`}>{data.title}</a>
+            {data.date && <span class="cv-item-meta">{new Intl.DateTimeFormat('en-IE', { dateStyle: 'medium', timeZone: 'UTC' }).format(data.date)}</span>}
+            <p>{data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="empty-note">
+        <p>Visit the project case studies for architecture, implementation decisions, and lessons from the public repositories.</p>
+        <a class="inline-link" href="/projects/">Explore projects <ArrowRight size={15} aria-hidden="true" /></a>
+      </div>
+    )}
+  </div>
+</Base>

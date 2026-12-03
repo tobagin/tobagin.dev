@@ -1,0 +1,52 @@
+---
+import { ArrowUpRight, BriefcaseBusiness, GitFork, Mail } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { profile } from '../lib/site';
+---
+<Base title="Contact" description="Contact Thiago Fernandes, an Ireland-based software engineer, on LinkedIn or find his open-source work on GitHub.">
+  <PageHeading title="Contact" eyebrow="Ireland" description="I’m interested in software engineering roles in Linux, systems, infrastructure, networking and platform engineering." />
+  <div class="wrap page-body">
+    <div class="split-layout">
+      <div class="prose">
+        <h2>Reach out</h2>
+        <p>LinkedIn is the best place to reach me about an engineering role or technical collaboration. You can inspect my public repositories, issue discussions, and release history on GitHub.</p>
+        <p>For a summary of technical capabilities and selected case studies, view the <a href="/resume/">résumé page</a>.</p>
+      </div>
+      <div class="channel-list" aria-label="Contact channels">
+        <a class="channel-row" href={profile.linkedin}>
+          <span class="channel-main">
+            <span class="channel-icon" aria-hidden="true"><BriefcaseBusiness size={18} /></span>
+            <span>
+              <span class="channel-label">LinkedIn</span>
+              <span class="channel-sub">linkedin.com/in/tobagin</span>
+            </span>
+          </span>
+          <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+        </a>
+        <a class="channel-row" href={profile.github}>
+          <span class="channel-main">
+            <span class="channel-icon" aria-hidden="true"><GitFork size={18} /></span>
+            <span>
+              <span class="channel-label">GitHub</span>
+              <span class="channel-sub">github.com/tobagin</span>
+            </span>
+          </span>
+          <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+        </a>
+        {profile.email && (
+          <a class="channel-row" href={`mailto:${profile.email}`}>
+            <span class="channel-main">
+              <span class="channel-icon" aria-hidden="true"><Mail size={18} /></span>
+              <span>
+                <span class="channel-label">Email</span>
+                <span class="channel-sub">{profile.email}</span>
+              </span>
+            </span>
+            <ArrowUpRight class="channel-arrow" size={17} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>
